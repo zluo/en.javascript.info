@@ -26,9 +26,8 @@ let rabbit = {
   jumps: true
 };
 
-*!*
 rabbit.__proto__ = animal; // sets rabbit.[[Prototype]] = animal
-*/!*
+alert(rabbit.eats)
 ```
 
 Now if we read a property from `rabbit`, and it's missing, JavaScript will automatically take it from `animal`.
@@ -43,14 +42,10 @@ let rabbit = {
   jumps: true
 };
 
-*!*
 rabbit.__proto__ = animal; // (*)
-*/!*
 
 // we can find both properties in rabbit now:
-*!*
 alert( rabbit.eats ); // true (**)
-*/!*
 alert( rabbit.jumps ); // true
 ```
 
@@ -69,11 +64,9 @@ If we have a method in `animal`, it can be called on `rabbit`:
 ```js run
 let animal = {
   eats: true,
-*!*
   walk() {
     alert("Animal walk");
   }
-*/!*
 };
 
 let rabbit = {
@@ -82,9 +75,7 @@ let rabbit = {
 };
 
 // walk is taken from the prototype
-*!*
 rabbit.walk(); // Animal walk
-*/!*
 ```
 
 The method is automatically taken from the prototype, like this:
@@ -131,7 +122,7 @@ There are only two limitations:
 
 Also it may be obvious, but still: there can be only one `[[Prototype]]`. An object may not inherit from two others.
 
-```smart header="`__proto__` is a historical getter/setter for `[[Prototype]]`"
+smart header="`__proto__` is a historical getter/setter for `[[Prototype]]`"
 It's a common mistake of novice developers not to know the difference between these two.
 
 Please note that `__proto__` is *not the same* as the internal `[[Prototype]]` property. It's a getter/setter for `[[Prototype]]`. Later we'll see situations where it matters, for now let's just keep it in mind, as we build our understanding of JavaScript language.
@@ -141,7 +132,6 @@ The `__proto__` property is a bit outdated. It exists for historical reasons, mo
 By the specification, `__proto__` must only be supported by browsers. In fact though, all environments including server-side support `__proto__`, so we're quite safe using it.
 
 As the `__proto__` notation is a bit more intuitively obvious, we use it in the examples.
-```
 
 ## Writing doesn't use prototype
 
@@ -163,11 +153,9 @@ let rabbit = {
   __proto__: animal
 };
 
-*!*
 rabbit.walk = function() {
   alert("Rabbit! Bounce-bounce!");
 };
-*/!*
 
 rabbit.walk(); // Rabbit! Bounce-bounce!
 ```
@@ -212,18 +200,9 @@ Here in the line `(*)` the property `admin.fullName` has a getter in the prototy
 
 ## The value of "this"
 
-An interesting question may arise in the example above: what's the value of `this` inside `set fullName(value)`? Where are the properties `this.name` and `this.surname` written: into `user` or `admin`?
-
-The answer is simple: `this` is not affected by prototypes at all.
-
 **No matter where the method is found: in an object or its prototype. In a method call, `this` is always the object before the dot.**
 
 So, the setter call `admin.fullName=` uses `admin` as `this`, not `user`.
-
-That is actually a super-important thing, because we may have a big object with many methods, and have objects that inherit from it. And when the inheriting objects run the inherited methods, they will modify only their own states, not the state of the big object.
-
-For instance, here `animal` represents a "method storage", and `rabbit` makes use of it.
-
 The call `rabbit.sleep()` sets `this.isSleeping` on the `rabbit` object:
 
 ```js run
@@ -255,15 +234,11 @@ The resulting picture:
 
 ![](proto-animal-rabbit-walk-3.svg)
 
-If we had other objects, like `bird`, `snake`, etc., inheriting from `animal`, they would also gain access to methods of `animal`. But `this` in each method call would be the corresponding object, evaluated at the call-time (before dot), not `animal`. So when we write data into `this`, it is stored into these objects.
-
 As a result, methods are shared, but the object state is not.
 
 ## for..in loop
 
 The `for..in` loop iterates over inherited properties too.
-
-For instance:
 
 ```js run
 let animal = {
@@ -275,15 +250,10 @@ let rabbit = {
   __proto__: animal
 };
 
-*!*
 // Object.keys only returns own keys
-alert(Object.keys(rabbit)); // jumps
-*/!*
-
-*!*
+console.log(Object.keys(rabbit)); // jumps
 // for..in loops over both own and inherited keys
-for(let prop in rabbit) alert(prop); // jumps, then eats
-*/!*
+for(let prop in rabbit) console.log(prop); // jumps, then eats
 ```
 
 If that's not what we want, and we'd like to exclude inherited properties, there's a built-in method [obj.hasOwnProperty(key)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty): it returns `true` if `obj` has its own (not inherited) property named `key`.
@@ -304,11 +274,13 @@ for(let prop in rabbit) {
   let isOwn = rabbit.hasOwnProperty(prop);
 
   if (isOwn) {
-    alert(`Our: ${prop}`); // Our: jumps
+    console.log(`Our: ${prop}: ${rabbit[prop]}`); // Our: jumps
   } else {
-    alert(`Inherited: ${prop}`); // Inherited: eats
+    console.log(`Inherited: ${prop}: ${rabbit[prop]}`); // Inherited: eats
   }
+  
 }
+  console.log(Object.keys(rabbit))
 ```
 
 Here we have the following inheritance chain: `rabbit` inherits from `animal`, that inherits from `Object.prototype` (because `animal` is a literal object `{...}`, so it's by default), and then `null` above it:

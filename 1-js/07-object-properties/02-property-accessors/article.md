@@ -1,11 +1,10 @@
 
 # Property getters and setters
 
-There are two kinds of object properties.
+Two kinds of object properties.
 
-The first kind is *data properties*. We already know how to work with them. All properties that we've been using until now were data properties.
-
-The second type of property is something new. It's an *accessor property*. They are essentially functions that execute on getting and setting a value, but look like regular properties to an external code.
+- *data properties*. 
+- accessor property*. They execute on getting and setting a value, but look like regular properties to an external code.
 
 ## Getters and setters
 
@@ -34,7 +33,7 @@ let user = {
 };
 ```
 
-Now we want to add a `fullName` property, that should be `"John Smith"`. Of course, we don't want to copy-paste existing information, so we can implement it as an accessor:
+Now we want to add a `fullName` property, that should be `"John Smith"`,  we don't want to copy-paste existing information, so we can implement it as an accessor:
 
 ```js run
 let user = {
@@ -109,7 +108,7 @@ That is, an accessor descriptor may have:
 - **`enumerable`** -- same as for data properties,
 - **`configurable`** -- same as for data properties.
 
-For instance, to create an accessor `fullName` with `defineProperty`, we can pass a descriptor with `get` and `set`:
+ To create an accessor `fullName` with `defineProperty`, we can pass a descriptor with `get` and `set`:
 
 ```js run
 let user = {

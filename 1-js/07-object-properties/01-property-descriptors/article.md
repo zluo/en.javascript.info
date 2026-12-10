@@ -1,9 +1,7 @@
 
 # Property flags and descriptors
 
-As we know, objects can store properties.
-
-Until now, a property was a simple "key-value" pair to us. But an object property is actually a more flexible and powerful thing.
+Objects can store properties. An object property is not only a "key-value", it can be more flexible and powerful.
 
 In this chapter we'll study additional configuration options, and in the next we'll see how to invisibly turn them into getter/setter functions.
 
@@ -14,27 +12,15 @@ Object properties, besides a **`value`**, have three special attributes (so-call
 - **`writable`** -- if `true`, the value can be changed, otherwise it's read-only.
 - **`enumerable`** -- if `true`, then listed in loops, otherwise not listed.
 - **`configurable`** -- if `true`, the property can be deleted and these attributes can be modified, otherwise not.
+When we create a property "the usual way", all of them are `true`. 
 
-We didn't see them yet, because generally they do not show up. When we create a property "the usual way", all of them are `true`. But we also can change them anytime.
+Get those flags.
 
-First, let's see how to get those flags.
-
-The method [Object.getOwnPropertyDescriptor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor) allows to query the *full* information about a property.
-
-The syntax is:
 ```js
 let descriptor = Object.getOwnPropertyDescriptor(obj, propertyName);
 ```
 
-`obj`
-: The object to get information from.
-
-`propertyName`
-: The name of the property.
-
-The returned value is a so-called "property descriptor" object: it contains the value and all the flags.
-
-For instance:
+The returned value  called "property descriptor" object: it contains the value and all the flags.
 
 ```js run
 let user = {
@@ -55,8 +41,6 @@ alert( JSON.stringify(descriptor, null, 2 ) );
 ```
 
 To change the flags, we can use [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty).
-
-The syntax is:
 
 ```js
 Object.defineProperty(obj, propertyName, descriptor)

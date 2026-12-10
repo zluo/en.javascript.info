@@ -20,4 +20,6 @@ let rabbit = {
 };
 
 rabbit.eat();
+console.log(`rabbit.full: ${rabbit.full}`)
+console.log(`animal.full: ${animal.full}`)
 ```

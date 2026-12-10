@@ -10,9 +10,8 @@ When we feed one of them, the other one is also full. Why? How can we fix it?
 
 ```js run
 let hamster = {
-  stomach: [],
-
   eat(food) {
+    this.stomach??=[]
     this.stomach.push(food);
   }
 };
@@ -27,6 +26,8 @@ let lazy = {
 
 // This one found the food
 speedy.eat("apple");
+alert( speedy.stomach ); // apple
+speedy.eat("banana");
 alert( speedy.stomach ); // apple
 
 // This one also has it, why? fix please.

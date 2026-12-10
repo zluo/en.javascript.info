@@ -31,6 +31,7 @@ let user = {     // an object
   name: "John",  // by key "name" store value "John"
   age: 30        // by key "age" store value 30
 };
+console.log(user.name)
 ```
 
 A property has a key (also known as "name" or "identifier") before the colon `":"` and a value to the right of it.
